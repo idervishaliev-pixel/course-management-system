@@ -5,6 +5,12 @@ services:
     container_name: courses-app
     ports:
       - "3000:3000"
+    environment:
+      DB_HOST: postgresdb
+      DB_PORT: 5432
+      DB_NAME: courses_db
+      DB_USER: courses_user
+      DB_PASSWORD: Courses2026!
     depends_on:
       - postgresdb
 
