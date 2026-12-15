@@ -1,0 +1,24 @@
+
+services:
+  app:
+    build: .
+    container_name: courses-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgresdb
+
+  postgresdb:
+    image: postgres:15-alpine
+    container_name: courses-postgres
+    environment:
+      POSTGRES_USER: courses_user
+      POSTGRES_PASSWORD: Courses2026!
+      POSTGRES_DB: courses_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
